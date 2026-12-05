@@ -1,0 +1,46 @@
+# docker compose up -d api                          # serve on :8000
+# docker compose run --rm train                     # download data, retrain, evaluate
+# docker compose run --rm batch                     # batch-score data/processed/test.csv
+# docker compose run --rm monitor                   # drift report
+# docker compose run --rm tests                     # run pytest inside the image
+x-app: &app
+  build: .
+  image: telco-churn:latest
+  volumes:
+    - ./data:/app/data
+    - ./reports:/app/reports
+
+services:
+  api:
+    <<: *app
+    ports: ["8000:8000"]
+    volumes:
+      - ./artifacts:/app/artifacts:ro
+    restart: unless-stopped
+
+  train:
+    <<: *app
+    profiles: ["jobs"]
+    volumes:
+      - ./data:/app/data
+      - ./reports:/app/reports
+      - ./artifacts:/app/artifacts
+    command: >
+      sh -c "test -f data/raw/Telco-Customer-Churn.csv || python -m src.data_pipeline --download;
+             python -m src.data_pipeline && python -m src.train && python -m src.evaluate"
+
+  batch:
+    <<: *app
+    profiles: ["jobs"]
+    command: python -m src.predict_batch --input data/processed/test.csv --output reports/scored.csv
+
+  monitor:
+    <<: *app
+    profiles: ["jobs"]
+    command: python -m src.monitoring --current data/processed/test.csv
+
+  tests:
+    <<: *app
+    profiles: ["jobs"]
+    volumes: []
+    command: python -m pytest -p no:cacheprovider

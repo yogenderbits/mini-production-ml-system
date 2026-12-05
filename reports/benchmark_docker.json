@@ -1,0 +1,25 @@
+{
+  "mode": "http://localhost:8000",
+  "http_predict": {
+    "n": 1000,
+    "mean_ms": 4.984,
+    "p50_ms": 4.875,
+    "p95_ms": 5.59,
+    "p99_ms": 6.113,
+    "max_ms": 26.463
+  },
+  "model_only_single_row": {
+    "n": 1000,
+    "mean_ms": 3.131,
+    "p50_ms": 3.051,
+    "p95_ms": 3.555,
+    "p99_ms": 3.811,
+    "max_ms": 20.814
+  },
+  "throughput_rows_per_sec": {
+    "batch_1": 324.9,
+    "batch_10": 3073.5,
+    "batch_100": 17103.8,
+    "batch_1000": 38631.8
+  }
+}

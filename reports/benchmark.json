@@ -1,0 +1,25 @@
+{
+  "mode": "in-process TestClient",
+  "http_predict": {
+    "n": 1000,
+    "mean_ms": 4.473,
+    "p50_ms": 4.4,
+    "p95_ms": 4.924,
+    "p99_ms": 5.201,
+    "max_ms": 28.09
+  },
+  "model_only_single_row": {
+    "n": 1000,
+    "mean_ms": 3.106,
+    "p50_ms": 3.04,
+    "p95_ms": 3.384,
+    "p99_ms": 3.653,
+    "max_ms": 24.601
+  },
+  "throughput_rows_per_sec": {
+    "batch_1": 305.4,
+    "batch_10": 2896.1,
+    "batch_100": 18127.6,
+    "batch_1000": 37649.2
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "model_name": "logreg_balanced",
+  "model_version": "20261205090838",
+  "trained_at": "2026-12-05T09:08:38.374890+00:00",
+  "threshold": 0.3,
+  "threshold_objective": "max F2 on validation",
+  "features": [
+    "SeniorCitizen",
+    "tenure",
+    "MonthlyCharges",
+    "TotalCharges",
+    "gender",
+    "Partner",
+    "Dependents",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod"
+  ],
+  "numeric_features": [
+    "SeniorCitizen",
+    "tenure",
+    "MonthlyCharges",
+    "TotalCharges"
+  ],
+  "categorical_features": [
+    "gender",
+    "Partner",
+    "Dependents",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod"
+  ],
+  "train_rows": 4225,
+  "train_churn_rate": 0.26532544378698225,
+  "validation_results": {
+    "baseline_majority": {
+      "roc_auc": 0.5,
+      "pr_auc": 0.2654364797728886,
+      "f2_at_threshold": 0.0,
+      "fit_seconds": 0.012
+    },
+    "baseline_logreg": {
+      "roc_auc": 0.8359877547857087,
+      "pr_auc": 0.6422751776911828,
+      "f2_at_threshold": 0.5558643690939411,
+      "fit_seconds": 0.018
+    },
+    "logreg_balanced": {
+      "roc_auc": 0.8362435092614119,
+      "pr_auc": 0.6424141899636456,
+      "f2_at_threshold": 0.7135945815191098,
+      "fit_seconds": 0.016
+    },
+    "random_forest_balanced": {
+      "roc_auc": 0.8357733343666849,
+      "pr_auc": 0.629381476100562,
+      "f2_at_threshold": 0.7107843137254902,
+      "fit_seconds": 0.221
+    },
+    "hist_gb_balanced": {
+      "roc_auc": 0.831712263297941,
+      "pr_auc": 0.6393425107499989,
+      "f2_at_threshold": 0.6945812807881774,
+      "fit_seconds": 0.949
+    }
+  },
+  "validation_best_f_at_threshold": 0.738734835355286,
+  "python": "3.12.14",
+  "sklearn": "1.9.1"
+}
