@@ -107,9 +107,9 @@ python -m src.monitoring --current data/processed/test.csv --simulate-drift  # d
 Full tables: `reports/metrics.md`; curves: `reports/curves.png`.
 
 Serving performance (Apple M4 Pro, in-process, 1,000 requests): `/predict`
-p50 **4.6 ms**, p95 **5.1 ms**, p99 **5.3 ms**; batch throughput ≈ **38k rows/s**
+p50 **4.0 ms**, p95 **4.2 ms**, p99 **4.9 ms**; batch throughput ≈ **39k rows/s**
 at batch size 1,000 (`reports/benchmark.json`). Same request over real HTTP to the
-Docker container (Colima, 2 uvicorn workers): p50 **4.9 ms**, p95 **5.6 ms**, p99 **6.1 ms**
+Docker container (Colima, 2 uvicorn workers): p50 **4.2 ms**, p95 **4.6 ms**, p99 **5.4 ms**
 (`reports/benchmark_docker.json`).
 
 Drift check: test split vs. training reference → 0 alerts; simulated drift
@@ -126,7 +126,7 @@ Drift check: test split vs. training reference → 0 alerts; simulated drift
 | 2. Metrics | PR-AUC for model selection (threshold-free, imbalance-aware), ROC-AUC, precision/recall/F1/F2 at the tuned threshold. Accuracy reported but not used. |
 | 2. Artifacts | One `joblib` file holding preprocessing + model, plus `metadata.json` (version, threshold, features, validation scores, library versions). |
 | 3. Serving | FastAPI, model loaded once at startup, Pydantic v2 request validation (ranges, extra fields forbidden), latency header `X-Process-Time-ms`. |
-| 4. Robustness | Missing → imputed + warning; unseen category → ignored by encoder + warning; out-of-range numerics → scored + warning; impossible values / malformed JSON → HTTP 422. |
+| 4. Robustness | Missing → imputed + warning; unseen category → ignored by encoder + warning; out-of-range numerics → clipped to the training range (bounds learned on train only) + warning; > 50% of features missing, impossible values or malformed JSON → HTTP 422. |
 | 4. Fallback | If the model fails to load or score, a transparent business rule (contract, tenure, payment method, fibre) is used, flagged `fallback_used: true`; `/health` reports `degraded`. |
 | 4. Monitoring | PSI per feature (OK < 0.10 ≤ WARN ≤ 0.25 < ALERT), KS test on numerics (p < 0.01). Retrain when any feature is ALERT, ≥ 3 are WARN, or PR-AUC drops > 0.05 once churn labels arrive. |
 
