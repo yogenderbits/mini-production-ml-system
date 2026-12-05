@@ -91,3 +91,17 @@ def test_fallback_when_model_missing(tmp_path, monkeypatch, sample):
         body = c.post("/predict", json=sample).json()
         assert body["fallback_used"] is True
         assert body["model_version"] == "fallback-rules"
+
+
+def test_mostly_empty_record_rejected(client):
+    assert client.post("/predict", json={}).status_code == 422
+    assert client.post("/predict", json={"tenure": 5, "Contract": "One year"}).status_code == 422
+
+
+def test_extreme_outlier_is_clipped_not_extrapolated(client, sample):
+    base = client.post("/predict", json=sample).json()["churn_probability"]
+    sample["MonthlyCharges"] = 5000
+    body = client.post("/predict", json=sample).json()
+    assert any("outside training range" in w for w in body["warnings"])
+    # clipped to the training max (~118.75) -> close to the in-range score, not ~0
+    assert abs(body["churn_probability"] - base) < 0.2

@@ -5,7 +5,7 @@
       "type": "numeric",
       "psi": 0.0,
       "ks_stat": 0.0074,
-      "ks_pvalue": 0.9999999998749857,
+      "ks_pvalue": 0.9999999998749854,
       "status": "OK"
     },
     {
@@ -13,7 +13,7 @@
       "type": "numeric",
       "psi": 0.0135,
       "ks_stat": 0.022,
-      "ks_pvalue": 0.806637279309612,
+      "ks_pvalue": 0.8066372793096112,
       "status": "OK"
     },
     {
@@ -21,7 +21,7 @@
       "type": "numeric",
       "psi": 0.0106,
       "ks_stat": 0.0244,
-      "ks_pvalue": 0.6982224304128725,
+      "ks_pvalue": 0.6982224304128734,
       "status": "OK"
     },
     {

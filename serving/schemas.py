@@ -8,7 +8,9 @@ from __future__ import annotations
 
 from typing import Optional
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+MAX_MISSING_FRACTION = 0.5
 
 
 class CustomerFeatures(BaseModel):
@@ -49,6 +51,18 @@ class CustomerFeatures(BaseModel):
     PaymentMethod: Optional[str] = Field(None, max_length=64)
     MonthlyCharges: Optional[float] = Field(None, ge=0, le=10_000)
     TotalCharges: Optional[float] = Field(None, ge=0, le=1_000_000)
+
+    @model_validator(mode="after")
+    def enough_fields(self) -> "CustomerFeatures":
+        """Imputation is for the odd gap, not for scoring an empty record."""
+        values = self.model_dump()
+        missing = sum(v is None for v in values.values())
+        if missing > MAX_MISSING_FRACTION * len(values):
+            raise ValueError(
+                f"{missing} of {len(values)} features missing; at most "
+                f"{int(MAX_MISSING_FRACTION * 100)}% may be missing"
+            )
+        return self
 
 
 class BatchRequest(BaseModel):

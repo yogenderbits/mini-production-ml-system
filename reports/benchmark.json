@@ -2,24 +2,24 @@
   "mode": "in-process TestClient",
   "http_predict": {
     "n": 1000,
-    "mean_ms": 4.473,
-    "p50_ms": 4.4,
-    "p95_ms": 4.924,
-    "p99_ms": 5.201,
-    "max_ms": 28.09
+    "mean_ms": 4.046,
+    "p50_ms": 3.979,
+    "p95_ms": 4.198,
+    "p99_ms": 4.855,
+    "max_ms": 22.45
   },
   "model_only_single_row": {
     "n": 1000,
-    "mean_ms": 3.106,
-    "p50_ms": 3.04,
-    "p95_ms": 3.384,
-    "p99_ms": 3.653,
-    "max_ms": 24.601
+    "mean_ms": 2.988,
+    "p50_ms": 2.953,
+    "p95_ms": 3.106,
+    "p99_ms": 3.354,
+    "max_ms": 23.17
   },
   "throughput_rows_per_sec": {
-    "batch_1": 305.4,
-    "batch_10": 2896.1,
-    "batch_100": 18127.6,
-    "batch_1000": 37649.2
+    "batch_1": 324.5,
+    "batch_10": 3180.5,
+    "batch_100": 18987.8,
+    "batch_1000": 39327.3
   }
 }

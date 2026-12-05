@@ -4,9 +4,9 @@
 |---|---|---|---|
 | baseline_majority | 0.265 | 0.500 | 0.01 |
 | baseline_logreg | 0.642 | 0.836 | 0.02 |
-| logreg_balanced | 0.642 | 0.836 | 0.02 |
-| random_forest_balanced | 0.629 | 0.836 | 0.22 |
-| hist_gb_balanced | 0.639 | 0.832 | 0.95 |
+| logreg_balanced | 0.642 | 0.836 | 0.01 |
+| random_forest_balanced | 0.629 | 0.836 | 0.21 |
+| hist_gb_balanced | 0.639 | 0.832 | 0.90 |
 
 ## Test set (logreg_balanced, n=1409)
 

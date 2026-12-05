@@ -1,6 +1,6 @@
 {
   "model_name": "logreg_balanced",
-  "model_version": "20261205090838",
+  "model_version": "20261205095302",
   "test_rows": 1409,
   "test_churn_rate": 0.2654364797728886,
   "roc_auc": 0.8425844118938748,
